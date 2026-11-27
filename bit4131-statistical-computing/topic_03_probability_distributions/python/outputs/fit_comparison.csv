@@ -1,0 +1,9 @@
+dataset,distribution,n,k_params,parameters,log_likelihood,aic,bic,ks_statistic,ks_p_value
+UCI Breast Cancer (mean_area),Log-Normal,569,2,"s(sigma_log)=0.4827, mu_log=6.3632, scale=580.0910",-4013.6086,8031.2171,8039.9049,0.0633,0.0201334631768065
+UCI Breast Cancer (mean_area),Gamma,569,2,"shape(k)=4.2823, scale(theta)=152.9307",-4036.2954,8076.5908,8085.2785,0.0975,3.7068610719869694e-05
+UCI Breast Cancer (mean_area),Normal,569,2,"mu=654.8891, sigma=351.6048",-4143.1429,8290.2858,8298.9736,0.156,1.489677917213319e-12
+UCI Breast Cancer (mean_area),Exponential,569,1,"rate(lambda)=0.001527, scale=654.8891",-4258.6611,8519.3222,8523.6661,0.2973,4.396377689548955e-45
+UCI Diabetes (bmi),Log-Normal,442,2,"s(sigma_log)=0.1640, mu_log=3.2589, scale=26.0199",-1268.5056,2541.0111,2549.1937,0.0381,0.5313415175834745
+UCI Diabetes (bmi),Gamma,442,2,"shape(k)=36.9682, scale(theta)=0.7135",-1271.7572,2547.5145,2555.6971,0.049,0.23118749562972962
+UCI Diabetes (bmi),Normal,442,2,"mu=26.3758, sigma=4.4131",-1283.3561,2570.7123,2578.8949,0.0701,0.024628282285818592
+UCI Diabetes (bmi),Exponential,442,1,"rate(lambda)=0.037914, scale=26.3758",-1888.4214,3778.8428,3782.9341,0.5007,5.36259199359102e-103

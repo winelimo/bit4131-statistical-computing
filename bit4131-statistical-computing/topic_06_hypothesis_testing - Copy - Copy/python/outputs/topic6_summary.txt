@@ -1,0 +1,71 @@
+==============================================================================
+PART 1: WORKED EXAMPLES (HYPOTHESIS TESTING)
+==============================================================================
+
+1. Worked Example — One-Sample Z-test (Delivery Time, Two-Sided):
+   H0: mu = 30.0 vs H1: mu != 30.0 (sigma=4.5, n=36, xbar=31.8)
+   z = 2.4000 (critical +/-1.9600), p-value = 0.016395
+   95% CI = [30.3300, 33.2700] -> Reject H0 (p < 0.05)
+
+2. Worked Example — One-Sample t-test (Network Latency, Right-Tailed):
+   H0: mu = 20.0 vs H1: mu > 20.0 (n=12, mean=20.8667, sd=1.3700)
+   t = 2.1914 (df=11, critical=1.7959), p-value = 0.025424
+   Two-sided 95% CI = [19.9962, 21.7371], Cohen's d = 0.6326 -> Reject H0 (p < 0.05)
+
+3. Worked Example — One-Sample Proportion Z-test (Transaction Failures, Right-Tailed):
+   H0: p = 0.1 vs H1: p > 0.1 (x=38, n=250, p_hat=0.1520)
+   z = 2.7406, p-value = 0.003066
+   Wilson 95% CI = [0.1128, 0.2017] -> Reject H0 (p < 0.05)
+
+==============================================================================
+PART 2: DATASET HYPOTHESIS TESTING ANALYSES
+==============================================================================
+
+A. UCI Diabetes Cohort BMI vs WHO Threshold (25.0 kg/m^2), n=442:
+   Sample mean = 26.3758, SD = 4.4181, 95% CI = [25.9628, 26.7888]
+   One-sample t-test: t = 6.5468 (df=441), p = 1.6378e-10
+   Large-sample Z-test (statsmodels): z = 6.5468, p = 5.8800e-11
+   Cohen's d = 0.3114 -> Reject H0 (p < 0.05)
+
+B. UCI Breast Cancer mean_radius (Malignant n=212 vs Benign n=357):
+   Malignant: mean=17.4628, sd=3.2040, Shapiro-Wilk W=0.9777 (p=1.8946e-03)
+   Benign:    mean=12.1465, sd=1.7805, Shapiro-Wilk W=0.9967 (p=6.6799e-01)
+   Levene's Test for Equal Variances: F = 90.4771, p = 5.2798e-20 -> Reject H0 (p < 0.05)
+   Welch's t-test (recommended): t = 22.2088 (df=289.71), p = 1.6845e-64
+   95% CI for diff (Mal - Ben) = [4.8452, 5.7874]
+   Student's t-test (reference): t = 25.4358, p = 8.4659e-96
+   Mann-Whitney U (non-parametric check): U = 70955.0, p = 2.6929e-68
+   Cohen's d = 2.2055, Achieved Power = 1.0000 -> Reject H0 (p < 0.05)
+
+C. UCI Diabetes Disease Progression by Sex (Male n=207 vs Female n=235):
+   Male: mean=155.67, sd=78.45 | Female: mean=149.02, sd=75.91
+   Levene's Test: F = 0.6426, p = 0.4232
+   Welch's t-test: t = 0.9022 (df=429.00), p = 0.3674
+   95% CI for diff (Male - Female) = [-7.832, 21.123]
+   Cohen's d = 0.0862, Post-hoc Power = 0.1472 -> Fail to reject H0 (p >= 0.05)
+
+D. Paired Workshop Assessment Scores (Post vs Pre, n=36):
+   Pre mean=60.81 (sd=11.76), Post mean=68.22 (sd=13.30)
+   Mean gain = 7.406 (sd_diff=4.394), Shapiro-Wilk on diff W=0.9466 (p=0.0820)
+   Paired t-test (two-sided): t = 10.1118 (df=35), p = 6.3332e-12
+   95% CI for mean gain = [5.919, 8.892], Cohen's d_z = 1.6853 -> Reject H0 (p < 0.05)
+
+E. Two-Sample Proportion Z-test: Malignancy Rate by Texture Cohort (median=18.84):
+   High texture (> 18.84): 166/284 = 0.5845 (95% Wilson CI [0.5264, 0.6403])
+   Low texture (<= 18.84): 46/285 = 0.1614 (95% Wilson CI [0.1232, 0.2086])
+   Two-proportion Z-test: z = 10.4372, p = 1.6775e-25, Diff = 0.4231 -> Reject H0 (p < 0.05)
+
+==============================================================================
+CONSOLIDATED RESULTS TABLE
+==============================================================================
+                  category                                               test_name statistic_name  statistic     df      p_value            ci_95  effect_size                      decision
+            Worked Example                       One-sample Z-test (Delivery Time)              Z     2.4000    Inf 1.639507e-02 [30.330, 33.270]       0.4000          Reject H0 (p < 0.05)
+            Worked Example             One-sample t-test (Network Latency > 20 ms)              t     2.1914     11 2.542362e-02 [19.996, 21.737]       0.6326          Reject H0 (p < 0.05)
+            Worked Example      One-sample Proportion Z-test (Failure Rate > 0.10)              Z     2.7406    Inf 3.065977e-03   [0.113, 0.202]       0.0520          Reject H0 (p < 0.05)
+     Dataset: UCI Diabetes                          One-sample t-test: BMI vs 25.0              t     6.5468    441 1.637767e-10 [25.963, 26.789]       0.3114          Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer                     Levene's test: mean_radius variance              F    90.4771 1, 567 5.279776e-20              N/A          NaN          Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer                Welch's t-test: mean_radius (Mal vs Ben)              t    22.2088 289.71 1.684459e-64   [4.845, 5.787]       2.2055          Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer                Mann-Whitney U: mean_radius (Mal vs Ben)              U 70955.0000    N/A 2.692943e-68              N/A       2.2055          Reject H0 (p < 0.05)
+     Dataset: UCI Diabetes    Welch's t-test: Disease Progression (Male vs Female)              t     0.9022 429.00 3.674450e-01 [-7.832, 21.123]       0.0862 Fail to reject H0 (p >= 0.05)
+  Dataset: Paired Workshop                        Paired t-test: Post vs Pre Score              t    10.1118     35 6.333186e-12   [5.919, 8.892]       1.6853          Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer Two-proportion Z-test: Malignancy (High vs Low Texture)              Z    10.4372    Inf 1.677542e-25       Diff=0.423       0.4231          Reject H0 (p < 0.05)

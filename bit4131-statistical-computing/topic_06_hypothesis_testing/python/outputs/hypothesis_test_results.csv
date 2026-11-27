@@ -1,0 +1,11 @@
+category,test_name,statistic_name,statistic,df,p_value,ci_95,effect_size,decision
+Worked Example,One-sample Z-test (Delivery Time),Z,2.4,Inf,0.01639507184919222,"[30.330, 33.270]",0.4,Reject H0 (p < 0.05)
+Worked Example,One-sample t-test (Network Latency > 20 ms),t,2.1914,11,0.02542362166254733,"[19.996, 21.737]",0.6326,Reject H0 (p < 0.05)
+Worked Example,One-sample Proportion Z-test (Failure Rate > 0.10),Z,2.7406,Inf,0.003065976652040652,"[0.113, 0.202]",0.052,Reject H0 (p < 0.05)
+Dataset: UCI Diabetes,One-sample t-test: BMI vs 25.0,t,6.5468,441,1.6377673175381487e-10,"[25.963, 26.789]",0.3114,Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer,Levene's test: mean_radius variance,F,90.4771,"1, 567",5.279775501702809e-20,N/A,,Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer,Welch's t-test: mean_radius (Mal vs Ben),t,22.2088,289.71,1.6844591259587197e-64,"[4.845, 5.787]",2.2055,Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer,Mann-Whitney U: mean_radius (Mal vs Ben),U,70955.0,N/A,2.6929427727965647e-68,N/A,2.2055,Reject H0 (p < 0.05)
+Dataset: UCI Diabetes,Welch's t-test: Disease Progression (Male vs Female),t,0.9022,429.00,0.3674449793083972,"[-7.832, 21.123]",0.0862,Fail to reject H0 (p >= 0.05)
+Dataset: Paired Workshop,Paired t-test: Post vs Pre Score,t,10.1118,35,6.333186201332562e-12,"[5.919, 8.892]",1.6853,Reject H0 (p < 0.05)
+Dataset: UCI Breast Cancer,Two-proportion Z-test: Malignancy (High vs Low Texture),Z,10.4372,Inf,1.6775416556221033e-25,Diff=0.423,0.4231,Reject H0 (p < 0.05)
